@@ -6,9 +6,18 @@ interface Pokemon {
 interface NavBarProps {
 	setPokemonName: (name: string) => void;
 	pokemonList: Pokemon[];
+	selectedPokemonName: string;
 }
 
-const NavBar: React.FC<NavBarProps> = ({ setPokemonName, pokemonList }) => {
+const NavBar: React.FC<NavBarProps> = ({
+	setPokemonName,
+	pokemonList,
+	selectedPokemonName,
+}) => {
+	if (selectedPokemonName === "pikachu") {
+		alert("pika pikachu !!!");
+	}
+
 	return (
 		<nav>
 			{pokemonList.map((onePokemonFromTheList) => (
